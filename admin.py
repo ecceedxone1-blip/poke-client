@@ -1276,7 +1276,7 @@ def page_settings() -> str:
           <span style="font-size:.82rem;color:var(--text);font-weight:700">{pool_status}</span>
         </div>
       </div>
-      <p style="color:var(--muted);font-size:.8rem;margin-bottom:16px">When enabled, the 8 BALL POOL game button will be visible to users in the bot. When disabled (default), it stays hidden.</p>
+      <p style="color:var(--muted);font-size:.8rem;margin-bottom:16px">When enabled, the CARROM POOL game button will be visible to users in the bot. When disabled (default), it stays hidden.</p>
       <button class="btn btn-g btn-w"><i class="fas fa-save"></i> Save Game Setting</button>
     </form>
   </div>
