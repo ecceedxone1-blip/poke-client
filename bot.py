@@ -112,7 +112,7 @@ def get_rates() -> dict:
 def get_game_emoji(game: str) -> str:
     return {
         "CRICKET LEAGUE":      emoji("cricket_game"),
-        "8 BALL POOL": emoji("pool_game"),
+        "CARROM POOL": emoji("pool_game"),
     }.get(game.upper(), emoji("game"))
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -443,7 +443,7 @@ def init_files():
     default_keys = {
         "Normal": {
             "CRICKET LEAGUE":      {"1": [], "3": [], "7": [], "15": [], "30": []},
-            "8 BALL POOL": {"1": [], "3": [], "7": [], "15": [], "30": []},
+            "CARROM POOL": {"1": [], "3": [], "7": [], "15": [], "30": []},
         },
     }
     defaults = {
@@ -474,7 +474,7 @@ def init_files():
 
     cp = j_read(CP_FILE)
     modified   = False
-    games_list = ["CRICKET LEAGUE", "8 BALL POOL"]
+    games_list = ["CRICKET LEAGUE", "CARROM POOL"]
     days_list  = ["1", "3", "7", "15", "30"]
     modes_list = ["Normal"]
 
@@ -599,8 +599,8 @@ def get_plan_emoji(plan: str) -> str:
 def normalize_game_name(text: str) -> str:
     clean = re.sub(r'[^\w\s]', '', text).strip().upper()
     mapping = {
-        "8 BALL": "8 BALL POOL", "8BALL POOL": "8 BALL POOL",
-        "8BALL": "8 BALL POOL", "POOL": "8 BALL POOL",
+        "CARROM": "CARROM POOL", "CARROM POOL": "CARROM POOL",
+        "CARROM": "CARROM POOL", "POOL": "CARROM POOL",
         "CP": "CRICKET LEAGUE", "CRICKET LEAGUE POOL": "CRICKET LEAGUE",
         # old game name still accepted, so returning users are not confused
         "CARROM": "CRICKET LEAGUE", "CARROM POOL": "CRICKET LEAGUE",
@@ -822,7 +822,7 @@ def kb_games() -> types.ReplyKeyboardMarkup:
     if is_8ball_pool_enabled():
         kb.row(
             types.KeyboardButton(text="CRICKET LEAGUE",      style="primary", icon_custom_emoji_id=PREMIUM_EMOJIS.get("cricket_game", DEFAULT_EMOJI_ID)),
-            types.KeyboardButton(text="8 BALL POOL", style="success", icon_custom_emoji_id=PREMIUM_EMOJIS.get("pool_game", DEFAULT_EMOJI_ID)),
+            types.KeyboardButton(text="CARROM POOL", style="success", icon_custom_emoji_id=PREMIUM_EMOJIS.get("pool_game", DEFAULT_EMOJI_ID)),
         )
     else:
         kb.row(types.KeyboardButton(text="CRICKET LEAGUE", style="primary", icon_custom_emoji_id=PREMIUM_EMOJIS.get("cricket_game", DEFAULT_EMOJI_ID)))
@@ -2433,7 +2433,7 @@ def handle_message(message: types.Message):
         sym = cur_symbol(user_country)
         for game in GAMES:
             # Skip 8 BALL POOL if not enabled
-            if game == "8 BALL POOL" and not is_8ball_pool_enabled():
+            if game == "CARROM POOL" and not is_8ball_pool_enabled():
                 continue
             lines = [
                 f"{get_game_emoji(game)} <b>{game}</b>\n",
